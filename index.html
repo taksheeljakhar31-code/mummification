@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Art of Mummification — Ancient Egypt</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --gold: #C9933A;
+    --gold-light: #E8B96A;
+    --gold-pale: #F5E9C8;
+    --sand: #F7F0DC;
+    --sand-dark: #EAD89A;
+    --papyrus: #FBF5E6;
+    --ink: #2C1F0E;
+    --ink-mid: #5C4A2A;
+    --ink-light: #8B7355;
+    --teal-eg: #1A6B5A;
+    --coral-eg: #C0401A;
+    --lapis: #2A4A8A;
+    --purple-eg: #6A3A8A;
+    --bg: #1A1208;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 3rem 1.5rem 5rem;
+    background: radial-gradient(ellipse at 50% 30%, #3A2408 0%, #1A1208 70%);
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      repeating-linear-gradient(0deg, transparent, transparent 59px, rgba(201,147,58,0.06) 60px),
+      repeating-linear-gradient(90deg, transparent, transparent 59px, rgba(201,147,58,0.06) 60px);
+    pointer-events: none;
+  }
+
+  .hero-glyphs {
+    font-size: clamp(28px, 5vw, 48px);
+    letter-spacing: 0.25em;
+    color: var(--gold);
+    opacity: 0.4;
+    margin-bottom: 2rem;
+    animation: fadeIn 1.5s ease both;
+  }
+
+  .hero h1 {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(2.2rem, 6vw, 5rem);
+    font-weight: 700;
+    color: var(--gold-light);
+    line-height: 1.15;
+    letter-spacing: 0.04em;
+    animation: fadeUp 1s 0.2s ease both;
+    text-shadow: 0 2px 40px rgba(201,147,58,0.3);
+  }
+
+  .hero-sub {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(0.9rem, 2vw, 1.15rem);
+    color: var(--gold);
+    opacity: 0.7;
+    margin-top: 1rem;
+    letter-spacing: 0.15em;
+    animation: fadeUp 1s 0.4s ease both;
+  }
+
+  .hero-desc {
+    max-width: 560px;
+    margin: 1.8rem auto 0;
+    font-size: 1rem;
+    color: #C8B89A;
+    line-height: 1.75;
+    animation: fadeUp 1s 0.6s ease both;
+  }
+
+  .scroll-cue {
+    position: absolute;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    color: var(--gold);
+    opacity: 0.5;
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    animation: bob 2s ease-in-out infinite;
+  }
+  .scroll-cue svg { width: 20px; height: 20px; }
+
+  /* ── DIVIDER ── */
+  .divider {
+    height: 3px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    opacity: 0.4;
+  }
+
+  /* ── MAIN CONTENT ── */
+  .main {
+    background: var(--papyrus);
+    padding: 4rem 1.5rem 6rem;
+  }
+
+  .container { max-width: 760px; margin: 0 auto; }
+
+  /* ── PROGRESS ── */
+  .progress-section {
+    margin-bottom: 3rem;
+    background: var(--sand);
+    border: 1px solid var(--sand-dark);
+    border-radius: 14px;
+    padding: 1.25rem 1.5rem;
+  }
+  .progress-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+  }
+  .progress-top span {
+    font-size: 13px;
+    color: var(--ink-light);
+    font-family: 'Cinzel', serif;
+    letter-spacing: 0.05em;
+  }
+  .progress-track {
+    height: 6px;
+    background: var(--sand-dark);
+    border-radius: 20px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    border-radius: 20px;
+    background: linear-gradient(90deg, #C9933A, #E8B96A);
+    width: 0%;
+    transition: width 0.4s ease;
+  }
+
+  /* ── LEGEND ── */
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 20px;
+    margin-bottom: 2.5rem;
+  }
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 12px;
+    color: var(--ink-mid);
+    font-family: 'Cinzel', serif;
+    letter-spacing: 0.05em;
+  }
+  .legend-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  /* ── STEPS ── */
+  .steps { display: flex; flex-direction: column; gap: 0; }
+
+  .step-row {
+    display: flex;
+    align-items: stretch;
+    gap: 0;
+  }
+
+  .timeline-col {
+    width: 56px;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 18px;
+  }
+
+  .step-num {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Cinzel', serif;
+    font-size: 13px;
+    font-weight: 700;
+    flex-shrink: 0;
+    border: 2px solid;
+    position: relative;
+    z-index: 1;
+    transition: transform 0.2s;
+  }
+
+  .step-row:hover .step-num { transform: scale(1.1); }
+
+  .connector {
+    width: 2px;
+    flex: 1;
+    min-height: 20px;
+    margin-top: 6px;
+    opacity: 0.3;
+  }
+
+  .step-card {
+    flex: 1;
+    background: #fff;
+    border: 1px solid #E8DCC8;
+    border-radius: 12px;
+    padding: 16px 20px;
+    margin: 5px 0;
+    cursor: pointer;
+    transition: box-shadow 0.2s, border-color 0.2s, transform 0.15s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .step-card::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 4px;
+    border-radius: 12px 0 0 12px;
+  }
+
+  .step-card:hover {
+    box-shadow: 0 4px 24px rgba(0,0,0,0.09);
+    transform: translateX(3px);
+  }
+
+  .step-card.active {
+    border-color: var(--gold);
+    box-shadow: 0 4px 24px rgba(201,147,58,0.15);
+  }
+
+  .step-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .step-icon {
+    font-size: 24px;
+    line-height: 1;
+    flex-shrink: 0;
+  }
+
+  .step-meta { flex: 1; }
+
+  .step-title {
+    font-family: 'Cinzel', serif;
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--ink);
+    letter-spacing: 0.02em;
+  }
+
+  .step-subtitle {
+    font-size: 12px;
+    color: var(--ink-light);
+    margin-top: 3px;
+  }
+
+  .step-tag {
+    display: inline-block;
+    font-size: 10px;
+    padding: 2px 8px;
+    border-radius: 20px;
+    font-family: 'Cinzel', serif;
+    letter-spacing: 0.05em;
+    font-weight: 500;
+    margin-top: 5px;
+  }
+
+  .chevron {
+    width: 20px;
+    height: 20px;
+    color: #B0A090;
+    flex-shrink: 0;
+    transition: transform 0.25s;
+  }
+  .chevron.open { transform: rotate(180deg); }
+
+  .step-body {
+    font-size: 14px;
+    color: var(--ink-mid);
+    line-height: 1.75;
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px solid #EDE4D4;
+    display: none;
+  }
+  .step-body.open { display: block; }
+  .step-body ul { padding-left: 18px; margin-top: 10px; }
+  .step-body li { margin-bottom: 5px; }
+  .step-body em { font-style: italic; color: var(--ink-light); }
+  .step-body strong { font-weight: 500; color: var(--ink); }
+
+  /* ── PHASE COLORS ── */
+  .phase-prep .step-num   { background: #FEF4E0; color: #854F0B; border-color: #E8B96A; }
+  .phase-prep .connector  { background: #E8B96A; }
+  .phase-prep .step-card::before { background: #C9933A; }
+  .phase-prep .step-tag   { background: #FEF4E0; color: #854F0B; }
+
+  .phase-remove .step-num  { background: #FAE8E0; color: #8A2A10; border-color: #E07050; }
+  .phase-remove .connector { background: #E07050; }
+  .phase-remove .step-card::before { background: #C0401A; }
+  .phase-remove .step-tag  { background: #FAE8E0; color: #8A2A10; }
+
+  .phase-preserve .step-num  { background: #DFF2EC; color: #0A5040; border-color: #4DB89A; }
+  .phase-preserve .connector { background: #4DB89A; }
+  .phase-preserve .step-card::before { background: #1A6B5A; }
+  .phase-preserve .step-tag  { background: #DFF2EC; color: #0A5040; }
+
+  .phase-wrap .step-num  { background: #EDE0F8; color: #4A2070; border-color: #9A60C8; }
+  .phase-wrap .connector { background: #9A60C8; }
+  .phase-wrap .step-card::before { background: #6A3A8A; }
+  .phase-wrap .step-tag  { background: #EDE0F8; color: #4A2070; }
+
+  .phase-ritual .step-num  { background: #DDE8F8; color: #1A3470; border-color: #5A80C8; }
+  .phase-ritual .connector { background: #5A80C8; }
+  .phase-ritual .step-card::before { background: #2A4A8A; }
+  .phase-ritual .step-tag  { background: #DDE8F8; color: #1A3470; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--bg);
+    color: #7A6A50;
+    text-align: center;
+    padding: 2.5rem 1rem;
+    font-size: 13px;
+    font-family: 'Cinzel', serif;
+    letter-spacing: 0.08em;
+    border-top: 1px solid rgba(201,147,58,0.15);
+  }
+  footer span { color: var(--gold); opacity: 0.6; }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes bob { 0%, 100% { transform: translateX(-50%) translateY(0); } 50% { transform: translateX(-50%) translateY(8px); } }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 520px) {
+    .step-icon { font-size: 18px; }
+    .step-title { font-size: 13px; }
+    .timeline-col { width: 44px; }
+    .step-num { width: 30px; height: 30px; font-size: 11px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-glyphs">𓂀 𓇋 𓌀 𓂋 𓏏 𓆣 𓅃</div>
+  <h1>The Art of<br>Mummification</h1>
+  <p class="hero-sub">Ancient Egypt &nbsp;·&nbsp; circa 2600 BCE – 700 CE</p>
+  <p class="hero-desc">For over three thousand years, Egyptian embalmers perfected the sacred art of preserving the dead. Explore all ten steps of the ritual process that prepared souls for eternity.</p>
+  <div class="scroll-cue">
+    <span>EXPLORE</span>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- MAIN -->
+<main class="main">
+  <div class="container">
+
+    <!-- Progress -->
+    <div class="progress-section">
+      <div class="progress-top">
+        <span>YOUR JOURNEY</span>
+        <span id="progress-label">0 of 10 steps explored</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progress-fill"></div>
+      </div>
+    </div>
+
+    <!-- Legend -->
+    <div class="legend">
+      <div class="legend-item"><span class="legend-dot" style="background:#C9933A"></span>Preparation</div>
+      <div class="legend-item"><span class="legend-dot" style="background:#C0401A"></span>Organ removal</div>
+      <div class="legend-item"><span class="legend-dot" style="background:#1A6B5A"></span>Preservation</div>
+      <div class="legend-item"><span class="legend-dot" style="background:#6A3A8A"></span>Wrapping</div>
+      <div class="legend-item"><span class="legend-dot" style="background:#2A4A8A"></span>Ritual</div>
+    </div>
+
+    <!-- Steps -->
+    <div class="steps" id="steps">
+
+      <!-- Step 1 -->
+      <div class="step-row phase-prep">
+        <div class="timeline-col">
+          <div class="step-num">1</div>
+          <div class="connector"></div>
+        </div>
+        <div class="step-card" onclick="toggle(0)">
+          <div class="step-header">
+            <div class="step-icon">🏺</div>
+            <div class="step-meta">
+              <div class="step-title">Purification of the body</div>
+              <div class="step-subtitle">Ritual washing with Nile water &amp; palm wine</div>
+              <span class="step-tag">Preparation</span>
+            </div>
+            <svg class="chevron" id="chev-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+          </div>
+          <div class="step-body" id="body-0">
+            <p>The body was first brought to the <em>ibu</em>, the "place of purification" — a tent set up near the Nile. Priests washed the corpse with water from the sacred river and with palm wine, believed to have antiseptic and spiritual cleansing properties.</p>
+            <ul>
+              <li>Body was shaved of all hair</li>
+              <li>Incense was burned to ward off evil spirits</li>
+              <li>Prayers to Anubis, god of embalming, were recited</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 2 -->
+      <div class="step-row phase-remove">
+        <div class="timeline-col">
+          <div class="step-num">2</div>
+          <div class="connector"></div>
+        </div>
+        <div class="step-card" onclick="toggle(1)">
+          <div class="step-header">
+            <div class="step-icon">🧠</div>
+            <div class="step-meta">
+              <div class="step-title">Removal of the brain</div>
+              <div class="step-subtitle">Extracted through the nostril with an iron hook</div>
+              <span class="step-tag">Organ removal</span>
+            </div>
+            <svg class="chevron" id="chev-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+          </div>
+          <div class="step-body" id="body-1">
+            <p>Embalmers used a long iron hook inserted through the left nostril to break through the ethmoid bone and liquefy the brain. The matter was drained out by tilting the head. Egyptians believed the brain served no purpose — the heart was the seat of intelligence.</p>
+            <ul>
+              <li>A hook (<em>sekhem</em>) was used to scramble the tissue</li>
+              <li>Brain cavity was rinsed with resins and oils</li>
+              <li>Brain was discarded — it held no religious significance</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 3 -->
+      <div class="step-row phase-remove">
+        <div class="timeline-col">
+          <div class="step-num">3</div>
+          <div class="connector"></div>
+        </div>
+        <div class="step-card" onclick="toggle(2)">
+          <div class="step-header">
+            <div class="step-icon">⚕️</div>
+            <div class="step-meta">
+              <div class="step-title">Removal of internal organs</div>
+              <div class="step-subtitle">A flint knife incision on the left side</div>
+              <span class="step-tag">Organ removal</span>
+            </div>
+            <svg class="chevron" id="chev-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+          </div>
+          <div class="step-body" id="body-2">
+            <p>A priest called the "ripper" made a cut about 10 cm long on the left flank using a flint blade. Through this opening, the lungs, liver, stomach, and intestines were carefully removed. The heart was always left inside — it would be weighed against the feather of Ma'at in the afterlife.</p>
+            <ul>
+              <li>Incision made with an obsidian or flint blade</li>
+              <li>Heart was always left in the body</li>
+              <li>The "ripper" was then ritually cursed for desecrating the body</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 4 -->
+      <div class="step-row phase-preserve">
+        <div class="timeline-col">
+          <div class="step-num">4</div>
+          <div class="connector"></div>
+        </div>
+        <div class="step-card" onclick="toggle(3)">
+          <div class="step-header">
+            <div class="step-icon">🫙</div>
+            <div class="step-meta">
+              <div class="step-title">Organs stored in canopic jars</div>
+              <div class="step-subtitle">Four jars, four sons of Horus</div>
+              <span class="step-tag">Preservation</span>
+            </div>
+            <svg class="chevron" id="chev-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+          </div>
+          <div class="step-body" id="body-3">
+            <p>The four removed organs were washed, packed with natron, and placed in canopic jars. Each jar was protected by one of the four sons of Horus, with a stopper carved in his image:</p>
+            <ul>
+              <li><strong>Imsety</strong> (human head) — liver</li>
+              <li><strong>Hapy</strong> (baboon head) — lungs</li>
+              <li><strong>Duamutef</strong> (jackal head) — stomach</li>
+              <li><strong>Qebehsenuef</strong> (falcon head) — intestines</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 5 -->
+      <div class="step-row phase-preserve">
+        <div class="timeline-col">
+          <div class="step-num">5</div>
+          <div class="connector"></div>
+        </div>
+        <div class="step-card" onclick="toggle(4)">
+          <div class="step-header">
+            <div class="step-icon">🧂</div>
+            <div class="step-meta">
+              <div class="step-title">Drying with natron</div>
+              <div class="step-subtitle">40 days buried under dehydrating salts</div>
+              <span class="step-tag">Preservation</span>
+            </div>
+            <svg class="chevron" id="chev-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+          </div>
+          <div class="step-body" id="body-4">
+            <p>Natron — a naturally occurring salt mixture of sodium carbonate and bicarbonate — was packed inside and piled over the body. This drew out all moisture and halted bacterial decay. The body rested under natron for exactly 40 days on a slanted wooden table.</p>
+            <ul>
+              <li>Natron sourced from Wadi Natrun near the Delta</li>
+              <li>Body lost up to 75% of its original weight</li>
+              <li>Skin turned dark and leathery</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 6 -->
+      <div class="step-row phase-preserve">
+        <div class="timeline-col">
+          <div class="step-num">6</div>
+          <div class="connector"></div>
+        </div>
+        <div class="step-card" onclick="toggle(5)">
+          <div class="step-header">
+            <div class="step-icon">🌿</div>
+            <div class="step-meta">
+              <div class="step-title">Stuffing &amp; anointing</div>
+              <div class="step-subtitle">Restoring lifelike shape with resins &amp; linens</div>
+              <span class="step-tag">Preservation</span>
+            </div>
+            <svg class="chevron" id="chev-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+          </div>
+          <div class="step-body" id="body-5">
+            <p>After drying, the body cavities were stuffed with sawdust, linen, and resin-soaked materials to restore a lifelike shape. The skin was rubbed with a blend of cedar oil, juniper oil, myrrh, and frankincense to soften and perfume it.</p>
+            <ul>
+              <li>Eyes replaced with linen pads or onions</li>
+              <li>Artificial eyes sometimes made from stone or faience</li>
+              <li>Cheeks padded to restore facial contour</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 7 -->
+      <div class="step-row phase-wrap">
+        <div class="timeline-col">
+          <div class="step-num">7</div>
+          <div class="connector"></div>
+        </div>
+        <div class="step-card" onclick="toggle(6)">
+          <div class="step-header">
+            <div class="step-icon">🪄</div>
+            <div class="step-meta">
+              <div class="step-title">Wrapping in linen</div>
+              <div class="step-subtitle">Over 20 layers · up to 4,000 sq ft of cloth</div>
+              <span class="step-tag">Wrapping</span>
+            </div>
+            <svg class="chevron" id="chev-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+          </div>
+          <div class="step-body" id="body-6">
+            <p>Priests spent up to 15 days wrapping the body in hundreds of metres of fine linen bandages. Each limb was wrapped individually before the entire body was bound together. Amulets and sacred figurines were placed between the layers for magical protection.</p>
+            <ul>
+              <li>Each layer was brushed with warm resin to set the wrapping</li>
+              <li>Scarab beetle amulets placed over the heart</li>
+              <li>Spells from the <em>Book of the Dead</em> written on some strips</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 8 -->
+      <div class="step-row phase-wrap">
+        <div class="timeline-col">
+          <div class="step-num">8</div>
+          <div class="connector"></div>
+        </div>
+        <div class="step-card" onclick="toggle(7)">
+          <div class="step-header">
+            <div class="step-icon">👁️</div>
+            <div class="step-meta">
+              <div class="step-title">Placing the funerary mask</div>
+              <div class="step-subtitle">A portrait for the spirit to recognise</div>
+              <span class="step-tag">Wrapping</span>
+            </div>
+            <svg class="chevron" id="chev-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+          </div>
+          <div class="step-body" id="body-7">
+            <p>A funerary mask was fitted over the wrapped head. For royalty this was hammered gold (like Tutankhamun's iconic mask); for common people, painted cartonnage — stiffened linen covered in plaster. The mask bore an idealised portrait so the soul (<em>Ka</em>) could recognise its body.</p>
+            <ul>
+              <li>Painted with black kohl lines around the eyes</li>
+              <li>Striped nemes headdress depicted on royalty</li>
+              <li>False beard attached for male deceased</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 9 -->
+      <div class="step-row phase-ritual">
+        <div class="timeline-col">
+          <div class="step-num">9</div>
+          <div class="connector"></div>
+        </div>
+        <div class="step-card" onclick="toggle(8)">
+          <div class="step-header">
+            <div class="step-icon">🌙</div>
+            <div class="step-meta">
+              <div class="step-title">The opening of the mouth ceremony</div>
+              <div class="step-subtitle">Restoring the senses for the afterlife</div>
+              <span class="step-tag">Ritual</span>
+            </div>
+            <svg class="chevron" id="chev-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+          </div>
+          <div class="step-body" id="body-8">
+            <p>At the tomb entrance, a high priest performed the "Opening of the Mouth" ritual using an adze — an iron tool shaped like a crescent — to symbolically touch the mummy's lips, eyes, ears, and nose, restoring the deceased's senses for the afterlife.</p>
+            <ul>
+              <li>Ritual performed by the eldest son or a sem-priest in a leopard skin</li>
+              <li>Offerings of food, drink, and incense were made</li>
+              <li>Spells from the Pyramid Texts were chanted</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 10 -->
+      <div class="step-row phase-ritual">
+        <div class="timeline-col">
+          <div class="step-num">10</div>
+        </div>
+        <div class="step-card" onclick="toggle(9)">
+          <div class="step-header">
+            <div class="step-icon">⚰️</div>
+            <div class="step-meta">
+              <div class="step-title">Entombment</div>
+              <div class="step-subtitle">Sealed within nested coffins in the eternal house</div>
+              <span class="step-tag">Ritual</span>
+            </div>
+            <svg class="chevron" id="chev-9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+          </div>
+          <div class="step-body" id="body-9">
+            <p>The mummy was placed inside a series of nested coffins, each painted with protective spells and the deceased's image. The coffins were carried in a grand funeral procession to the tomb, then sealed forever inside the burial chamber.</p>
+            <ul>
+              <li>Royal mummies placed inside up to 3 nested coffins</li>
+              <li>Coffins placed inside a large stone sarcophagus</li>
+              <li>Shabtis (small servant figurines) buried alongside</li>
+              <li><em>Book of the Dead</em> papyrus scroll included for guidance</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /steps -->
+  </div><!-- /container -->
+</main>
+
+<footer>
+  <span>𓂀</span> &nbsp; Ancient Egypt · The Mummification Process · circa 2600 BCE – 700 CE &nbsp; <span>𓂀</span>
+</footer>
+
+<script>
+  const opened = new Set();
+
+  function toggle(i) {
+    const body = document.getElementById('body-' + i);
+    const chev = document.getElementById('chev-' + i);
+    const card = body.closest('.step-card');
+    const isOpen = body.classList.contains('open');
+
+    body.classList.toggle('open', !isOpen);
+    chev.classList.toggle('open', !isOpen);
+    card.classList.toggle('active', !isOpen);
+
+    if (!isOpen) opened.add(i); else opened.delete(i);
+
+    const pct = Math.round((opened.size / 10) * 100);
+    document.getElementById('progress-fill').style.width = pct + '%';
+    document.getElementById('progress-label').textContent =
+      opened.size + ' of 10 steps explored';
+  }
+</script>
+</body>
+</html>
